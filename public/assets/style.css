@@ -1,0 +1,612 @@
+/* assets/style.css */
+
+/* Impor font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*-------------------------------------------------- */
+/* GAYA UNTUK HALAMAN LOGIN */
+/*-------------------------------------------------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+body.login-bg {
+    /* Gaya untuk latar belakang login */
+    background-image: url('../img/bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    padding: 20px;
+    gap: 50px;
+    min-height: 100vh;
+}
+
+.site-title {
+    flex: 1;
+    color: #fff;
+    text-shadow: 0 4px 6px rgba(255, 255, 255, 0.4);
+    text-align: left;
+}
+
+.site-title h1 {
+    font-size: 3em;
+    margin: 0;
+    color: #4CAF50;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.site-title p {
+    font-size: 1.5em;
+    margin: 5px 0 0;
+    color: #66BB6A;
+    font-weight: 400;
+}
+
+/* Container untuk form login */
+.login-container {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(0);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+    color: #333;
+    margin-top: 0;
+    font-weight: 600;
+    font-size: 1.5em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.form-group input:focus {
+    outline: none;
+    background: #fff;
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.login-container input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.login-container input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.message.error {
+    color: #fff;
+    background-color: rgba(220, 53, 69, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/*-------------------------------------------------- */
+/* GAYA UNTUK DASHBOARD BARU (VERSI ADMIN PANEL) */
+/*-------------------------------------------------- */
+
+.dashboard-body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #eef1f6;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Gaya Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    color: #495057;
+    padding: 25px 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    z-index: 9999;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 10px 0 25px 0;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #212529;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0 20px;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.sidebar-menu a {
+    color: #6c757d;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 14px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.sidebar-menu a i {
+    font-size: 1.1em;
+    margin-right: 15px;
+    width: 20px;
+    min-width: 20px;
+    color: #adb5bd;
+}
+
+.sidebar-menu a:hover {
+    background-color: #e9ecef;
+    color: #007bff;
+}
+
+.sidebar-menu a:hover i {
+    color: #007bff;
+}
+
+.sidebar-menu li.active a {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sidebar-menu li.active a i {
+    color: #fff;
+}
+
+.sidebar-footer {
+    display: none;
+}
+
+/* GAYA UNTUK KONTEN UTAMA YANG LEBIH SIMPEL */
+.main-content {
+    margin-left: 280px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    max-width: 1200px;
+    margin-right: auto;
+}
+
+.main-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.main-content-header h1 {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info span {
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.logout-button {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+.stat-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    color: #495057;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.stat-card .icon {
+    font-size: 2.2em;
+    margin-right: 20px;
+    color: #007bff;
+    opacity: 0.8;
+}
+
+.stat-card .info h4 {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.stat-card .info p {
+    margin: 0;
+    font-size: 1em;
+    color: #6c757d;
+}
+
+.latest-donations .card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.latest-donations .card h3 {
+    color: #343a40;
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+/* Penyesuaian gaya tabel untuk tampilan sederhana */
+.latest-donations table {
+    font-size: 0.9em;
+}
+
+table thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 500;
+    padding: 10px 15px;
+}
+table tbody td {
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 15px;
+}
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* GAYA KHUSUS HALAMAN DONATUR */
+.donatur-content-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.donatur-content-box h3 {
+    margin-top: 0;
+    font-weight: 600;
+    color: #343a40;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.donatur-content-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.donatur-content-box label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.donatur-content-box input[type="text"],
+.donatur-content-box input[type="email"],
+.donatur-content-box select,
+.donatur-content-box textarea,
+.search-form-inline input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.donatur-content-box button, .button-action {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.donatur-content-box button:hover, .button-action:hover {
+    background-color: #0056b3;
+}
+
+.button-edit {
+    background-color: #ffc107;
+}
+
+.button-edit:hover {
+    background-color: #e0a800;
+}
+
+.button-delete {
+    background-color: #dc3545;
+}
+
+.button-delete:hover {
+    background-color: #c82333;
+}
+
+.button-sm {
+    padding: 6px 10px;
+    font-size: 0.8em;
+}
+
+.success-message {
+    color: #28a745;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.data-table thead th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+.table-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-form-inline {
+    display: flex;
+    gap: 10px;
+}
+
+.search-form-inline input[type="text"] {
+    flex-grow: 1;
+}
+
+/* Gaya untuk Tab Menu */
+.tab-menu-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-menu-item {
+    padding: 10px 20px;
+    background-color: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-menu-item:hover {
+    background-color: #dee2e6;
+}
+
+.tab-menu-item.active {
+    background-color: #007bff;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/*-------------------------------------------------- */
+/* MEDIA QUERIES UNTUK TAMPILAN RESPONSIVE */
+/*-------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .dashboard-body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px;
+        left: 0;
+        top: 0;
+        border-radius: 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .sidebar-header {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    .sidebar-header h3 {
+        display: none;
+    }
+    
+    .sidebar-menu {
+        display: none;
+    }
+    
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+        margin: 0 auto;
+    }
+    
+    .main-content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 15px;
+    }
+    
+    .main-content-header .user-info {
+        margin-top: 10px;
+    }
+    
+    .stat-cards .stat-card {
+        flex: 1 1 100%;
+    }
+
+    .table-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-form-inline {
+        width: 100%;
+    }
+
+    .search-form-inline input[type="text"] {
+        flex-grow: 1;
+    }
+}
